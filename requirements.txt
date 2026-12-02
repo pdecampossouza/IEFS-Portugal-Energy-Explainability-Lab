@@ -1,4 +1,4 @@
-interpretable-evolving-fuzzy-systems[plots]==0.3.0a1
+interpretable-evolving-fuzzy-systems[plots]==0.3.0a2
 pandas>=2.0,<3.0
 numpy>=1.24,<3
 scikit-learn>=1.2,<2

@@ -22,7 +22,7 @@ from iefs.visualization import plot_rule, plot_explanation, plot_matrix
 
 ROOT=Path(__file__).resolve().parent
 DIST='interpretable-evolving-fuzzy-systems'
-VERSION='0.3.0a1'
+VERSION='0.3.0a2'
 CLIMATE=['HDH18_prev','CDH22_prev','humidity_prev','radiation_prev','target_hour_UTC','Weekend=Yes']
 LAGS=['energy_prev_MWh','energy_yesterday_MWh']
 MODELS=['IEFNN','ENFS-Uni0']
@@ -184,8 +184,10 @@ def test_selected(out,name,model,adapter,scale,high,X,y,data,v,threshold):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--data',type=Path,default=ROOT/'data/Lisboa_CP1000_6h.csv');p.add_argument('--region',default='Lisboa CP4 1000 (teaching pilot)');p.add_argument('--out',type=Path,default=ROOT/'results');p.add_argument('--budgets',type=int,nargs='+',default=[3,5,10]);p.add_argument('--seed',type=int,default=42);p.add_argument('--tolerance',type=float,default=.02);args=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--data',type=Path,default=ROOT/'data/Lisboa_CP1000_6h.csv');p.add_argument('--region',default='Lisboa CP4 1000 (teaching pilot)');p.add_argument('--out',type=Path,default=ROOT/'results_run');p.add_argument('--budgets',type=int,nargs='+',default=[3,5,10]);p.add_argument('--seed',type=int,default=42);p.add_argument('--tolerance',type=float,default=.02);args=p.parse_args()
     if version(DIST)!=VERSION:raise RuntimeError('Install IEFS '+VERSION)
+    if args.out.resolve().is_relative_to((ROOT/'results').resolve()):
+        raise ValueError('Historical teacher results are archived in results/. Use --out results_run or a separate directory.')
     if min(args.budgets)<1 or not 0<=args.tolerance<1:raise ValueError('Invalid budget/tolerance')
     args.out.mkdir(parents=True,exist_ok=True);raw,data,threshold,vs,ts=load_examples(args.data);data.to_csv(args.out/'prepared_examples.csv',index_label='target_block_start_utc');y=data.target.to_numpy(int);b=int((data.phase=='bootstrap').sum());v=b+int((data.phase=='validation').sum())
     protocol=dict(region=args.region,raw_blocks=len(raw),valid_energy_blocks=int(raw.energy_mwh.notna().sum()),eligible_examples=len(data),high_demand_threshold_MWh=threshold,validation_start_utc=vs.isoformat(),test_start_utc=ts.isoformat(),phase_counts={q:{'n':int((data.phase==q).sum()),'positive':int(data.loc[data.phase==q,'target'].sum())} for q in ['bootstrap','validation','test']},rule_caps=args.budgets,seed=args.seed,selection_tolerance=args.tolerance,IEFS=version(DIST),numpy=version('numpy'),scikit_learn=version('scikit-learn'),pandas=version('pandas'),matplotlib=version('matplotlib'))

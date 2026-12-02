@@ -1,5 +1,13 @@
 # Local validation and outstanding checks
 
+## Migration to IEFS 0.3.0a2
+
+- Updated the exact package pin and runtime version guard. The two native classifiers are unchanged; the upstream regression repair is not required in this lab. New runs default to `results_run/`; the script refuses output inside the historical `results/` archive.
+- Local source-based QA with the reconstructed IEFS 0.3.0a2 release (Linux, Python 3.13, NumPy 2.3.5): all six protocol tests passed. The climate/calendar experiment completed all six candidate fits, selected ENFS-Uni0 with cap 10, reproduced the historical 333 prediction rows exactly, and passed 160 fidelity comparisons. Balanced accuracy was 0.9863013698630136.
+- The climate/energy rerun was incomplete because of the execution time limit. No archived output, dataset or historical version record was changed. The actual published wheel was not downloaded in this restricted environment; validate the updated launcher on a clean Windows/PyPI installation.
+
+The executed results described below are the original 0.3.0a1 reference run.
+
 ## Executed
 
 - Real source retrieval of the complete selected CP4 energy series and Open-Meteo hourly historical weather; 1336 UTC six-hour blocks derived (1334 valid energy aggregates). Packed transfer checksum validated against the retrieved derived records. The derived CSV SHA-256 is in `data/PROVENANCE.md`.
