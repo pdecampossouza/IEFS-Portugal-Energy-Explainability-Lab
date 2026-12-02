@@ -1,0 +1,9 @@
+checkpoint_utc,n_samples,decision_matches,decisions_checked,scores_checked,max_absolute_error,score_matches,decomposition_matches,passed,scope
+2023-07-09T12:00:00+00:00,20,20,True,True,4.440892098500626e-16,20,20,True,scores-and-decisions
+2023-07-21T12:00:00+00:00,20,20,True,True,2.636779683484747e-16,20,20,True,scores-and-decisions
+2023-08-02T12:00:00+00:00,20,20,True,True,4.440892098500626e-16,20,20,True,scores-and-decisions
+2023-08-14T12:00:00+00:00,20,20,True,True,3.400058012914542e-16,20,20,True,scores-and-decisions
+2023-08-26T12:00:00+00:00,20,20,True,True,3.3306690738754696e-16,20,20,True,scores-and-decisions
+2023-09-07T12:00:00+00:00,20,20,True,True,3.3306690738754696e-16,20,20,True,scores-and-decisions
+2023-09-19T12:00:00+00:00,20,20,True,True,3.3306690738754696e-16,20,20,True,scores-and-decisions
+2023-09-30T18:00:00+00:00,20,20,True,True,2.255140518769849e-16,20,20,True,scores-and-decisions

@@ -1,0 +1,11 @@
+test_aggregation_duplicates_and_gaps (test_protocol.ProtocolTests.test_aggregation_duplicates_and_gaps) ... ok
+test_calendar_baseline (test_protocol.ProtocolTests.test_calendar_baseline) ... ok
+test_counts (test_protocol.ProtocolTests.test_counts) ... ok
+test_lags (test_protocol.ProtocolTests.test_lags) ... ok
+test_scales_ignore_future (test_protocol.ProtocolTests.test_scales_ignore_future) ... ok
+test_threshold (test_protocol.ProtocolTests.test_threshold) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.619s
+
+OK

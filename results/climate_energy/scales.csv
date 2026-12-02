@@ -1,0 +1,9 @@
+feature,lower,upper,low_medium_cut,medium_high_cut,clipped_bootstrap,clipped_validation,clipped_test
+HDH18_prev,0.0,180.0,6.0,24.0,0,0,0
+CDH22_prev,0.0,180.0,6.0,24.0,0,0,0
+humidity_prev,0.0,100.0,40.0,75.0,0,0,0
+radiation_prev,0.0,1000.0,100.0,400.0,0,0,0
+target_hour_UTC,0.0,18.0,6.0,12.0,0,0,0
+Weekend=Yes,0.0,1.0,0.25,0.75,0,0,0
+energy_prev_MWh,0.0,179.77499999999998,77.61999999999999,102.15999999999998,0,0,0
+energy_yesterday_MWh,0.0,179.77499999999998,77.61999999999999,102.15999999999998,0,0,0

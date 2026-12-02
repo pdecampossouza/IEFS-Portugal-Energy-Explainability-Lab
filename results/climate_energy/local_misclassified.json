@@ -1,0 +1,125 @@
+{
+  "timestamp_utc": "2023-08-03T06:00:00+00:00",
+  "selection": "misclassified",
+  "actual_class": 0,
+  "prediction": 1,
+  "energy_target_MWh": 98.96,
+  "threshold_MWh": 104.01,
+  "feature_values": {
+    "HDH18_prev": 0.0,
+    "CDH22_prev": 0.0,
+    "humidity_prev": 76.0,
+    "radiation_prev": 0.0,
+    "target_hour_UTC": 6.0,
+    "Weekend=Yes": 0.0,
+    "energy_prev_MWh": 60.54,
+    "energy_yesterday_MWh": 110.96
+  },
+  "explanation": {
+    "ids": [
+      "R0000",
+      "R0001",
+      "R0002",
+      "R0003",
+      "R0004",
+      "R0005",
+      "R0006",
+      "R0007",
+      "R0008",
+      "R0009"
+    ],
+    "raw": [
+      0.7041915017366237,
+      0.1968320155578554,
+      0.9998149309759959,
+      0.6622083179198015,
+      0.9997805945206109,
+      0.942605622926411,
+      0.6150454043359892,
+      0.15814860224722796,
+      0.07874636241234974,
+      0.9999996290447547
+    ],
+    "aggregation_weights": [
+      0.7041915017366237,
+      0.1968320155578554,
+      0.9998149309759959,
+      0.6622083179198015,
+      0.9997805945206109,
+      0.942605622926411,
+      0.6150454043359892,
+      0.15814860224722796,
+      0.07874636241234974,
+      0.9999996290447547
+    ],
+    "contributions": [
+      [
+        0.6275159877502784,
+        -0.6275159877502781
+      ],
+      [
+        -0.13200589185225872,
+        0.13200589185225886
+      ],
+      [
+        -0.9829868359620242,
+        0.9829868359620255
+      ],
+      [
+        -1.0900913785393207,
+        1.0900913785393207
+      ],
+      [
+        0.22336394422830264,
+        -0.2233639442283027
+      ],
+      [
+        -1.6840758017382125,
+        1.6840758017382123
+      ],
+      [
+        0.4476460311698842,
+        -0.4476460311698842
+      ],
+      [
+        0.03900275357920124,
+        -0.039002753579201244
+      ],
+      [
+        -0.05193758205474819,
+        0.051937582054748174
+      ],
+      [
+        0.08026616490621076,
+        -0.08026616490621108
+      ]
+    ],
+    "bias": [
+      2.517979181535379,
+      -1.5179791815353818
+    ],
+    "scores": [
+      -0.005323426977307477,
+      1.0053234269773066
+    ],
+    "classes": [
+      0,
+      1
+    ],
+    "prediction": 1,
+    "score_semantics": "class_scores",
+    "routing": "additive"
+  },
+  "rule_text": [
+    "R0000: IF HDH18_prev is Medium with impact 0.547 [Gaussian c=0.0817, sigma=0.4882] AND CDH22_prev is Low with impact 0.550 [Gaussian c=0.0014, sigma=0.4882] AND humidity_prev is High with impact 0.549 [Gaussian c=0.8558, sigma=0.4882] AND radiation_prev is Low with impact 0.580 [Gaussian c=0.0309, sigma=0.4882] AND target_hour_UTC is Low with impact 0.553 [Gaussian c=0.0000, sigma=0.4882] AND Weekend=Yes is Absent with impact 0.896 [Gaussian c=0.0000, sigma=0.4882] AND energy_prev_MWh is Medium with impact 0.551 [Gaussian c=0.4967, sigma=0.4882] AND energy_yesterday_MWh is Low with impact 1.000 [Gaussian c=0.3242, sigma=0.4882] THEN preferred class 0; coefficients {0: +0.89112, 1: -0.89112}; operator=uni-null endpoint/ordinal sum; beta=0.0; impact semantics=model_parameters; omitted=0 (display only)",
+    "R0001: IF HDH18_prev is Medium with impact 0.547 [Gaussian c=0.0853, sigma=0.4884] AND CDH22_prev is Low with impact 0.550 [Gaussian c=0.0040, sigma=0.4884] AND humidity_prev is High with impact 0.549 [Gaussian c=0.8385, sigma=0.4884] AND radiation_prev is Low with impact 0.580 [Gaussian c=0.0245, sigma=0.4884] AND target_hour_UTC is Low with impact 0.553 [Gaussian c=0.2391, sigma=0.4884] AND Weekend=Yes is Present with impact 0.896 [Gaussian c=1.0000, sigma=0.4884] AND energy_prev_MWh is Low with impact 0.551 [Gaussian c=0.3534, sigma=0.4884] AND energy_yesterday_MWh is Medium with impact 1.000 [Gaussian c=0.4502, sigma=0.4884] THEN preferred class 1; coefficients {0: -0.67065, 1: +0.67065}; operator=uni-null endpoint/ordinal sum; beta=0.0; impact semantics=model_parameters; omitted=0 (display only)",
+    "R0002: IF HDH18_prev is Low with impact 0.547 [Gaussian c=0.0035, sigma=0.4888] OR CDH22_prev is Low with impact 0.550 [Gaussian c=0.0139, sigma=0.4888] OR humidity_prev is Medium with impact 0.549 [Gaussian c=0.6405, sigma=0.4888] OR radiation_prev is Low with impact 0.580 [Gaussian c=0.0926, sigma=0.4888] OR target_hour_UTC is Low with impact 0.553 [Gaussian c=0.0000, sigma=0.4888] OR Weekend=Yes is Absent with impact 0.896 [Gaussian c=0.0000, sigma=0.4888] OR energy_prev_MWh is Medium with impact 0.551 [Gaussian c=0.4619, sigma=0.4888] OR energy_yesterday_MWh is Low with impact 1.000 [Gaussian c=0.3236, sigma=0.4888] THEN preferred class 1; coefficients {0: -0.98317, 1: +0.98317}; operator=uni-null endpoint/ordinal sum; beta=1.0; impact semantics=model_parameters; omitted=0 (display only)",
+    "R0003: IF HDH18_prev is Low with impact 0.547 [Gaussian c=0.0097, sigma=0.4876] AND CDH22_prev is Medium with impact 0.550 [Gaussian c=0.0380, sigma=0.4876] AND humidity_prev is Medium with impact 0.549 [Gaussian c=0.6308, sigma=0.4876] AND radiation_prev is Medium with impact 0.580 [Gaussian c=0.3962, sigma=0.4876] AND target_hour_UTC is Medium with impact 0.553 [Gaussian c=0.6667, sigma=0.4876] AND Weekend=Yes is Absent with impact 0.896 [Gaussian c=0.0000, sigma=0.4876] AND energy_prev_MWh is High with impact 0.551 [Gaussian c=0.6226, sigma=0.4876] AND energy_yesterday_MWh is High with impact 1.000 [Gaussian c=0.6234, sigma=0.4876] THEN preferred class 1; coefficients {0: -1.64615, 1: +1.64615}; operator=uni-null endpoint/ordinal sum; beta=0.0; impact semantics=model_parameters; omitted=0 (display only)",
+    "R0004: IF HDH18_prev is Low with impact 0.547 [Gaussian c=0.0000, sigma=0.4882] OR CDH22_prev is Medium with impact 0.550 [Gaussian c=0.1096, sigma=0.4882] OR humidity_prev is Medium with impact 0.549 [Gaussian c=0.4909, sigma=0.4882] OR radiation_prev is High with impact 0.580 [Gaussian c=0.7581, sigma=0.4882] OR target_hour_UTC is High with impact 0.553 [Gaussian c=1.0000, sigma=0.4882] OR Weekend=Yes is Absent with impact 0.896 [Gaussian c=0.0000, sigma=0.4882] OR energy_prev_MWh is High with impact 0.551 [Gaussian c=0.6511, sigma=0.4882] OR energy_yesterday_MWh is Medium with impact 1.000 [Gaussian c=0.4559, sigma=0.4882] THEN preferred class 0; coefficients {0: +0.22341, 1: -0.22341}; operator=uni-null endpoint/ordinal sum; beta=1.0; impact semantics=model_parameters; omitted=0 (display only)",
+    "R0005: IF HDH18_prev is Medium with impact 0.547 [Gaussian c=0.1111, sigma=0.4793] AND CDH22_prev is Low with impact 0.550 [Gaussian c=0.0000, sigma=0.4793] AND humidity_prev is High with impact 0.549 [Gaussian c=0.9260, sigma=0.4793] AND radiation_prev is Low with impact 0.580 [Gaussian c=0.0000, sigma=0.4793] AND target_hour_UTC is Medium with impact 0.553 [Gaussian c=0.3333, sigma=0.4793] AND Weekend=Yes is Absent with impact 0.896 [Gaussian c=0.0000, sigma=0.4793] AND energy_prev_MWh is Low with impact 0.551 [Gaussian c=0.3029, sigma=0.4793] AND energy_yesterday_MWh is Medium with impact 1.000 [Gaussian c=0.5473, sigma=0.4793] THEN preferred class 1; coefficients {0: -1.78662, 1: +1.78662}; operator=uni-null endpoint/ordinal sum; beta=0.0; impact semantics=model_parameters; omitted=0 (display only)",
+    "R0006: IF HDH18_prev is Medium with impact 0.547 [Gaussian c=0.0565, sigma=0.4791] AND CDH22_prev is Low with impact 0.550 [Gaussian c=0.0000, sigma=0.4791] AND humidity_prev is High with impact 0.549 [Gaussian c=0.8367, sigma=0.4791] AND radiation_prev is Medium with impact 0.580 [Gaussian c=0.2667, sigma=0.4791] AND target_hour_UTC is High with impact 0.553 [Gaussian c=0.8889, sigma=0.4791] AND Weekend=Yes is Absent with impact 0.896 [Gaussian c=0.0000, sigma=0.4791] AND energy_prev_MWh is Medium with impact 0.551 [Gaussian c=0.5301, sigma=0.4791] AND energy_yesterday_MWh is Medium with impact 1.000 [Gaussian c=0.5018, sigma=0.4791] THEN preferred class 0; coefficients {0: +0.72783, 1: -0.72783}; operator=uni-null endpoint/ordinal sum; beta=0.0; impact semantics=model_parameters; omitted=0 (display only)",
+    "R0007: IF HDH18_prev is Low with impact 0.547 [Gaussian c=0.0126, sigma=0.4885] AND CDH22_prev is Low with impact 0.550 [Gaussian c=0.0322, sigma=0.4885] AND humidity_prev is Medium with impact 0.549 [Gaussian c=0.6747, sigma=0.4885] AND radiation_prev is Medium with impact 0.580 [Gaussian c=0.3730, sigma=0.4885] AND target_hour_UTC is Medium with impact 0.553 [Gaussian c=0.6667, sigma=0.4885] AND Weekend=Yes is Present with impact 0.896 [Gaussian c=1.0000, sigma=0.4885] AND energy_prev_MWh is Low with impact 0.551 [Gaussian c=0.4204, sigma=0.4885] AND energy_yesterday_MWh is Medium with impact 1.000 [Gaussian c=0.5638, sigma=0.4885] THEN preferred class 0; coefficients {0: +0.24662, 1: -0.24662}; operator=uni-null endpoint/ordinal sum; beta=0.0; impact semantics=model_parameters; omitted=0 (display only)",
+    "R0008: IF HDH18_prev is Low with impact 0.547 [Gaussian c=0.0000, sigma=0.4817] AND CDH22_prev is Low with impact 0.550 [Gaussian c=0.0233, sigma=0.4817] AND humidity_prev is Medium with impact 0.549 [Gaussian c=0.5580, sigma=0.4817] AND radiation_prev is High with impact 0.580 [Gaussian c=0.6320, sigma=0.4817] AND target_hour_UTC is High with impact 0.553 [Gaussian c=1.0000, sigma=0.4817] AND Weekend=Yes is Present with impact 0.896 [Gaussian c=1.0000, sigma=0.4817] AND energy_prev_MWh is Low with impact 0.551 [Gaussian c=0.4207, sigma=0.4817] AND energy_yesterday_MWh is Low with impact 1.000 [Gaussian c=0.4111, sigma=0.4817] THEN preferred class 1; coefficients {0: -0.65956, 1: +0.65956}; operator=uni-null endpoint/ordinal sum; beta=0.0; impact semantics=model_parameters; omitted=0 (display only)",
+    "R0009: IF HDH18_prev is Low with impact 0.547 [Gaussian c=0.0125, sigma=0.4856] OR CDH22_prev is Low with impact 0.550 [Gaussian c=0.0000, sigma=0.4856] OR humidity_prev is Medium with impact 0.549 [Gaussian c=0.6460, sigma=0.4856] OR radiation_prev is Low with impact 0.580 [Gaussian c=0.0000, sigma=0.4856] OR target_hour_UTC is Medium with impact 0.553 [Gaussian c=0.3333, sigma=0.4856] OR Weekend=Yes is Absent with impact 0.896 [Gaussian c=0.0000, sigma=0.4856] OR energy_prev_MWh is Low with impact 0.551 [Gaussian c=0.3239, sigma=0.4856] OR energy_yesterday_MWh is High with impact 1.000 [Gaussian c=0.6027, sigma=0.4856] THEN preferred class 0; coefficients {0: +0.08027, 1: -0.08027}; operator=uni-null endpoint/ordinal sum; beta=1.0; impact semantics=model_parameters; omitted=0 (display only)"
+  ]
+}

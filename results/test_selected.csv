@@ -1,0 +1,3 @@
+feature_set,model,rule_cap,accuracy,balanced_accuracy,macro_f1,positive_f1,tn,fp,fn,tp,mean_rules,max_rules,final_rules,final_mean_effective_length,final_native_completeness,final_geometric_completeness,final_distinguishability,final_activation_distinguishability,final_consistency,fidelity_checks
+climate_calendar,ENFS-Uni0,10,0.9819819819819819,0.9863013698630136,0.9802350427350428,0.9743589743589743,213,6,0,114,10.0,10,10,6.0,1.0,1.0,0.6365134300013657,0.6090914127982638,0.8027428984815168,160
+climate_energy,ENFS-Uni0,10,0.9819819819819819,0.9863013698630136,0.9802350427350428,0.9743589743589743,213,6,0,114,10.0,10,10,8.0,1.0,1.0,0.3772843862713656,0.5591932446563452,0.737367638896753,160

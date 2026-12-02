@@ -1,0 +1,35 @@
+{
+  "region": "Lisboa CP4 1000 (teaching pilot)",
+  "raw_blocks": 1336,
+  "valid_energy_blocks": 1334,
+  "eligible_examples": 1328,
+  "high_demand_threshold_MWh": 104.01,
+  "validation_start_utc": "2023-04-17T00:00:00+00:00",
+  "test_start_utc": "2023-07-09T12:00:00+00:00",
+  "phase_counts": {
+    "bootstrap": {
+      "n": 661,
+      "positive": 199
+    },
+    "validation": {
+      "n": 334,
+      "positive": 103
+    },
+    "test": {
+      "n": 333,
+      "positive": 114
+    }
+  },
+  "rule_caps": [
+    3,
+    5,
+    10
+  ],
+  "seed": 42,
+  "selection_tolerance": 0.02,
+  "IEFS": "0.3.0a1",
+  "numpy": "2.3.5",
+  "scikit_learn": "1.8.0",
+  "pandas": "2.2.3",
+  "matplotlib": "3.10.8"
+}
